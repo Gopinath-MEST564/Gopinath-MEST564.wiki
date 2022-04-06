@@ -1,0 +1,54 @@
+# Read Data from Kepware
+1. Create a Form in Process Designer with label and Button
+2. Add LiveDataControl to Form 
+
+![image](https://user-images.githubusercontent.com/101785012/161950082-abf6b243-6e15-4e7e-a600-a5551a698093.png)
+
+3. Go to the LiveDataControl property page 
+![image](https://user-images.githubusercontent.com/101785012/161962125-0f6ec142-9ed8-41c1-866d-32123d3baf01.png)
+4. Click on Add server and select the server list 
+
+![image](https://user-images.githubusercontent.com/101785012/161962449-7f6b3214-fb35-452e-ae5d-4013c66d3d51.png)
+
+![image](https://user-images.githubusercontent.com/101785012/161962489-ff17258a-7020-4d96-9c55-cc7600e4631d.png)
+
+5. Click on Add Group and create a new group
+
+![image](https://user-images.githubusercontent.com/101785012/161962637-d8aa293a-8142-45bd-95a9-17954bdea95c.png)
+
+6. Click on Add item(s) and select the tag you wanted to read 
+
+![image](https://user-images.githubusercontent.com/101785012/161962926-1cd641a8-a599-43bf-96e5-a94e969945a1.png)
+
+7. Now go to the form(scripts) pane, and start typing the code to fetch the data from kepware
+
+### Read function (form)
+```    
+function readTagValuesFromGroup(liveDataControl, varGroupName) 
+{
+        catch (Exception, function(e) {
+            handleException(e, "functions", "readTagValuesFromGroup(" +liveDataControl + "," + varGroupName + ")")
+        })
+        group = null
+        servers = liveDataControl.getServers()
+        serverCount = servers.length
+        println(servers)
+        println(serverCount)
+        for (i = 0; i < serverCount; i++) {
+            group = servers[i].getGroup(varGroupName)
+            println(servers[i])
+            if (group != null)
+                break
+        }
+        if (group == null) {
+            return null
+        }
+        items = group.getItems()
+        itemArray = items.getItems()
+        println(items)
+        println(itemArray)
+        LiveDataSource = class com.rockwell.livedata.LiveDataSource
+        itemData = group.syncRead(LiveDataSource::OPCDevice, itemArray)
+        return itemData
+    }
+`
