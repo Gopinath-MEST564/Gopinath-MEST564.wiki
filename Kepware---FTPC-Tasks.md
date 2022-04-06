@@ -164,6 +164,6 @@ Run the code in Process designer -> click on Button -> you can see the data valu
 
 ![image](https://user-images.githubusercontent.com/101785012/161979209-ea02b0f4-3c8e-4796-8107-c3e4b98e8d3d.png)
 
-# Heartbeat simulation read running Data from Kepware - using Timer 
+# Heartbeat simulation read running Data from Kepware using Timer 
 
 
