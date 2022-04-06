@@ -78,6 +78,8 @@ Run the code in Process designer -> click on Button -> you can see the data valu
 
 ![image](https://user-images.githubusercontent.com/101785012/161973981-b33180ec-d16c-453d-9c2b-c37a64d2344a.png)
 
+3. Now go to the form(scripts) pane, and start typing the code to fetch the data from kepware
+
 ### Write function (form)
 ```
     function writeValueToLiveData(varLiveDataControl, varGroup, varValue) {
@@ -95,3 +97,19 @@ Run the code in Process designer -> click on Button -> you can see the data valu
         lvdGroup.asyncWrite(lvItems, varValue)
     } 
 ```
+### Button Action
+```
+array = createArray(1)
+array[0] = edit1.getText()
+
+writeValueToLiveData(liveDataControl1,"WriteGroup02",array)
+```
+Run the code in Process designer -> click on Button -> you can see the data value from Kepware in the label 
+
+![image](https://user-images.githubusercontent.com/101785012/161975240-31de4262-dcd5-4915-ac2e-9234b2bf8ba9.png)
+
+![image](https://user-images.githubusercontent.com/101785012/161975307-fd3e6920-dbc7-4c3c-8f9e-dd947e62424c.png)
+
+![image](https://user-images.githubusercontent.com/101785012/161977007-64cb6bcb-bcfb-4cec-9c81-b778369e967e.png)
+
+
