@@ -164,6 +164,62 @@ Run the code in Process designer -> click on Button -> you can see the data valu
 
 ![image](https://user-images.githubusercontent.com/101785012/161979209-ea02b0f4-3c8e-4796-8107-c3e4b98e8d3d.png)
 
-# Heartbeat simulation read running Data from Kepware using Timer 
+#  Read running Data from Kepware (using Timer) [Heartbeat simulation]
 
+1. Create a new form with LiveDataControl, Timer and a label 
 
+![image](https://user-images.githubusercontent.com/101785012/161981426-faeac3ba-0a0d-44c7-951c-dca00845eae0.png)
+
+2. Go to Form/scripts - Select initForm, and add "setProperty("CURRENT_VALUE", 0)"
+3. Write a function to read data from Kepware 
+
+### Read function (form)
+```
+  function readTagValuesFromGroup(liveDataControl, varGroupName) {
+        catch (Exception, function(e) {
+            handleException(e, "functions", "readTagValuesFromGroup(" + liveDataControl + "," + varGroupName + ")")
+        })
+        group = null
+        servers = liveDataControl.getServers()
+        serverCount = servers.length
+        for (i = 0; i < serverCount; i++) {
+            group = servers[i].getGroup(varGroupName)
+            println(servers[i])
+            if (group != null)
+                break
+        }
+
+        if (group == null) {
+            return null
+        }
+
+        items = group.getItems()
+        itemArray = items.getItems()
+        LiveDataSource = class com.rockwell.livedata.LiveDataSource
+        itemData = group.syncRead(LiveDataSource::OPCDevice, itemArray)
+        return itemData
+    }
+
+```
+### Timer - fired 
+```
+itemData = readTagValuesFromGroup(liveDataControl1, "ReadGroup01")
+if (itemData != null) {
+    value = itemData[0].getValue()
+    currentValue = getProperty("CURRENT_VALUE")
+    if (value.toString().equals(currentValue)) {
+        timer1.stop()
+        dialogError("PLC Down")
+    } else if (value >50){
+        setProperty("CURRENT_VALUE", value)
+        //timer1.stop()
+       // dialogError("Rotation Count is 50")
+        lbHeartbeat.setText(createTime() +" WARNING : Live Data RotationCount value is " +value.toString())
+        }
+    else {
+        setProperty("CURRENT_VALUE", value)
+        lbHeartbeat.setText(createTime()+" INFO : Live Data RotationCount value is " +value.toString())
+    }
+
+}
+```
