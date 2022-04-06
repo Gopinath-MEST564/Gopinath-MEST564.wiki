@@ -65,10 +65,33 @@ if(itemData != null)
     }
 ```
 
-Run the code in Process designer -> click on Button -> you can see the data value from kepware in the label 
+Run the code in Process designer -> click on Button -> you can see the data value from Kepware in the label 
 
 ![image](https://user-images.githubusercontent.com/101785012/161966532-17751993-622d-4cc1-85af-5fb31baa9661.png)
 
 ![image](https://user-images.githubusercontent.com/101785012/161971523-3cb37fe8-701e-4e63-af2d-ad0c31446d2d.png)
 
 
+# Write Data to Kepware
+1. Create a Form in Process Designer with a text box and Button
+2. Add LiveDataControl to Form -> Add Server -> Add Group -> Add Items (refer above)
+
+![image](https://user-images.githubusercontent.com/101785012/161973981-b33180ec-d16c-453d-9c2b-c37a64d2344a.png)
+
+### Write function (form)
+```
+    function writeValueToLiveData(varLiveDataControl, varGroup, varValue) {
+        catch (Exception, function(e) {
+            handleException(e, "Subroutine : srt_LiveDataFunctions", "writeValueToLiveData(" + varLiveDataControl + " , " + varGroup + " , " + varValue + ")")
+        })
+
+
+        servers = varLiveDataControl.getServers()
+        lvdGroup = servers[0].getGroup(varGroup)
+        lvdItems = lvdGroup.getItems()
+        println(lvdItems)
+        lvItems = lvdItems.getItems()
+        println(lvItems)
+        lvdGroup.asyncWrite(lvItems, varValue)
+    } 
+```
