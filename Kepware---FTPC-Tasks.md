@@ -81,7 +81,7 @@ Run the code in Process designer -> click on Button -> you can see the data valu
 
 ![image](https://user-images.githubusercontent.com/101785012/161973981-b33180ec-d16c-453d-9c2b-c37a64d2344a.png)
 
-3. Now go to the form(scripts) pane, and start typing the code to fetch the data from kepware
+3. Now go to the form(scripts) pane, and start typing the code to fetch the data from Kepware
 
 ### Write function (form)
 ```
@@ -122,6 +122,40 @@ Run the code in Process designer -> click on Button -> you can see the data valu
 
 ![image](https://user-images.githubusercontent.com/101785012/161977778-d5f21609-dcf8-4fca-a0e5-3853d9a880c8.png)
 
+3. Now go to the form(scripts) pane, and start typing the code to fetch the data from Kepware
 
-![image](https://user-images.githubusercontent.com/101785012/161977484-0e9aec97-9ae2-44e6-9572-b7a2bb9158b2.png)
- 
+### Write function (form)
+```
+    function writeValueToLiveData(varLiveDataControl, varGroup, arrayTags, arrayValue) {
+        catch (Exception, function(e) {
+            println(e)
+        })
+
+        servers = varLiveDataControl.getServers()
+        lvdGroup = servers[0].getGroup(varGroup)
+        lvdItems = lvdGroup.getItems()
+        lvItems = lvdItems.getItems()
+
+        itemsToWrite = createArray(arrayTags.length)
+        for (i = 0; i < arrayTags.length; i++) {
+            foreach lvItem(lvItems) {
+                if (lvItem.getName().equals(arrayTags[i])) {
+                    itemsToWrite[i] = lvItem
+                    break
+                }
+            }
+        }
+
+        lvdGroup.asyncWrite(itemsToWrite, arrayValue)
+    }
+```
+### Button Action 
+```
+arrayTags = createArray(2)
+arrayValue = createArray(2)
+arrayTags[0] = "Channel2.Device1.Global.Test_3.DATA"
+arrayValue[0] = "test01-gopi"
+arrayTags[1] = "Channel2.Device1.Global.VINNumber.DATA"
+arrayValue[1] = 45637
+writeValueToLiveData(liveDataControl1, "WriteGroup02", arrayTags, arrayValue)
+```
