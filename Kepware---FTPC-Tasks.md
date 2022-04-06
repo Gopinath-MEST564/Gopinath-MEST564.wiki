@@ -51,4 +51,20 @@ function readTagValuesFromGroup(liveDataControl, varGroupName)
         itemData = group.syncRead(LiveDataSource::OPCDevice, itemArray)
         return itemData
     }
-`
+```
+### Button Action
+```
+itemData = readTagValuesFromGroup(liveDataControl1,"ReadGroup01")
+println(itemData)
+if(itemData != null)
+    {
+        value = itemData[0].getValue()
+        if(value == null)
+            value = ""
+            lblReadData.setText(value.toString())
+    }
+```
+
+Run the code in Process designer -> click on Button -> you can see the data value from kepware in the label 
+
+![image](https://user-images.githubusercontent.com/101785012/161966532-17751993-622d-4cc1-85af-5fb31baa9661.png)
