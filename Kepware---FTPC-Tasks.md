@@ -20,7 +20,7 @@
 
 ![image](https://user-images.githubusercontent.com/101785012/161962926-1cd641a8-a599-43bf-96e5-a94e969945a1.png)
 
-7. Now go to the form(scripts) pane, and start typing the code to fetch the data from kepware
+7. Now go to the form(scripts) pane, and start typing the code to fetch the data from Kepware
 
 ### Read function (form)
 ```    
@@ -159,3 +159,9 @@ arrayTags[1] = "Channel2.Device1.Global.VINNumber.DATA"
 arrayValue[1] = 45637
 writeValueToLiveData(liveDataControl1, "WriteGroup02", arrayTags, arrayValue)
 ```
+
+Run the code in Process designer -> click on Button -> you can see the data value from Kepware in the label 
+
+![image](https://user-images.githubusercontent.com/101785012/161979209-ea02b0f4-3c8e-4796-8107-c3e4b98e8d3d.png)
+
+
