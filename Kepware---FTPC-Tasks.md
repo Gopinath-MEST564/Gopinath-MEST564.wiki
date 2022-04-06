@@ -74,7 +74,7 @@ Run the code in Process designer -> click on Button -> you can see the data valu
 
 # Write Data to Kepware
 
-## Write single tag into Kepware at same time 
+## Write a single tag into Kepware at the same time 
 
 1. Create a Form in Process Designer with a text box and Button
 2. Add LiveDataControl to Form -> Add Server -> Add Group -> Add Items (refer above)
@@ -163,5 +163,7 @@ writeValueToLiveData(liveDataControl1, "WriteGroup02", arrayTags, arrayValue)
 Run the code in Process designer -> click on Button -> you can see the data value from Kepware in the label 
 
 ![image](https://user-images.githubusercontent.com/101785012/161979209-ea02b0f4-3c8e-4796-8107-c3e4b98e8d3d.png)
+
+# [Heartbeat simulation] read running Data from Kepware - using Timer 
 
 
