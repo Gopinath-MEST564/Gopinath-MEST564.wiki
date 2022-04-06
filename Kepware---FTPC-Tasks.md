@@ -172,6 +172,10 @@ Run the code in Process designer -> click on Button -> you can see the data valu
 
 2. Go to Form/scripts - Select initForm, and add "setProperty("CURRENT_VALUE", 0)"
 3. Write a function to read data from Kepware 
+4. On Timer properties check enabled and set the interval value 
+
+![image](https://user-images.githubusercontent.com/101785012/161983684-928ea170-3335-41c9-bf3c-2b26111610b1.png)
+
 
 ### Read function (form)
 ```
@@ -223,3 +227,8 @@ if (itemData != null) {
 
 }
 ```
+4. Run the code and see the changes (Gets triggered every 5 seconds and updates the current value on the screen)
+
+![image](https://user-images.githubusercontent.com/101785012/161983881-84ef5296-71ec-4976-b604-9c9b6b26dc64.png)
+
+![image](https://user-images.githubusercontent.com/101785012/161983293-2cadd342-0abd-444d-b8fa-ac26c6c8152e.png)
