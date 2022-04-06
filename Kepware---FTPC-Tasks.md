@@ -73,6 +73,9 @@ Run the code in Process designer -> click on Button -> you can see the data valu
 
 
 # Write Data to Kepware
+
+## Write single tag into Kepware at same time 
+
 1. Create a Form in Process Designer with a text box and Button
 2. Add LiveDataControl to Form -> Add Server -> Add Group -> Add Items (refer above)
 
@@ -112,4 +115,13 @@ Run the code in Process designer -> click on Button -> you can see the data valu
 
 ![image](https://user-images.githubusercontent.com/101785012/161977007-64cb6bcb-bcfb-4cec-9c81-b778369e967e.png)
 
+## Write two tags into Kepware at the same time 
 
+1. Follow same steps as above 
+2. Add two LiveDataControl to Form -> Add Server -> Add Group -> Add Items (refer above)
+
+![image](https://user-images.githubusercontent.com/101785012/161977778-d5f21609-dcf8-4fca-a0e5-3853d9a880c8.png)
+
+
+![image](https://user-images.githubusercontent.com/101785012/161977484-0e9aec97-9ae2-44e6-9572-b7a2bb9158b2.png)
+ 
