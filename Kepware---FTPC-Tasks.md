@@ -68,3 +68,7 @@ if(itemData != null)
 Run the code in Process designer -> click on Button -> you can see the data value from kepware in the label 
 
 ![image](https://user-images.githubusercontent.com/101785012/161966532-17751993-622d-4cc1-85af-5fb31baa9661.png)
+
+![image](https://user-images.githubusercontent.com/101785012/161971523-3cb37fe8-701e-4e63-af2d-ad0c31446d2d.png)
+
+
