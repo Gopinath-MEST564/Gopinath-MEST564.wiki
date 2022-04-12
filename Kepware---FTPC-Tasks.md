@@ -302,12 +302,9 @@ function writeValueToLiveData(varLiveDataControl, varGroup, arrayTags, arrayValu
 
 ### Monitor changes in Live Data/ Read data and write them in Live Data 
 1. Add two read groups, one for Monitor and another for reading 
+![image](https://user-images.githubusercontent.com/101785012/162983711-ad7d1234-b0ae-4d17-8379-ad5963735ffc.png)
 
 2. Use the below functions in Eventsheetdefnitions 
-
-Simple Flow chart for better understanding 
-
-![image](https://user-images.githubusercontent.com/101785012/162982459-9b4d7423-245c-4a18-9e4a-f19e5d5e7391.png)
 
 ```
 function readTagValuesFromGroup(GroupDataEvent, esLiveData1) {
