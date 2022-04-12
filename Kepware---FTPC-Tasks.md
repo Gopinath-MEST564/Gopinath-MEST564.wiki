@@ -302,7 +302,7 @@ function writeValueToLiveData(varLiveDataControl, varGroup, arrayTags, arrayValu
 
 ### Monitor changes in Live Data/ Read data and write them in Live Data 
 1. Add two read groups, one for Monitor and another for reading 
-![image](https://user-images.githubusercontent.com/101785012/162976822-cebc5dd4-c407-4519-aa50-3ca1c59213c7.png)
+
 2. Use the below functions in Eventsheetdefnitions 
 
 Simple Flow chart for better understanding 
