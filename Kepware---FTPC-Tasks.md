@@ -304,6 +304,11 @@ function writeValueToLiveData(varLiveDataControl, varGroup, arrayTags, arrayValu
 1. Add two read groups, one for Monitor and another for reading 
 ![image](https://user-images.githubusercontent.com/101785012/162976822-cebc5dd4-c407-4519-aa50-3ca1c59213c7.png)
 2. Use the below functions in Eventsheetdefnitions 
+
+Simple Flow chart for better understanding 
+
+![image](https://user-images.githubusercontent.com/101785012/162982459-9b4d7423-245c-4a18-9e4a-f19e5d5e7391.png)
+
 ```
 function readTagValuesFromGroup(GroupDataEvent, esLiveData1) {
     items = GroupDataEvent.getItems()
