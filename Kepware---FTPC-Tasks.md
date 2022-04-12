@@ -83,6 +83,8 @@ Run the code in Process designer -> click on Button -> you can see the data valu
 
 3. Now go to the form(scripts) pane, and start typing the code to fetch the data from Kepware
 
+
+
 ### Write function (form)
 ```
     function writeValueToLiveData(varLiveDataControl, varGroup, varValue) {
@@ -232,3 +234,150 @@ if (itemData != null) {
 ![image](https://user-images.githubusercontent.com/101785012/161983881-84ef5296-71ec-4976-b604-9c9b6b26dc64.png)
 
 ![image](https://user-images.githubusercontent.com/101785012/161983293-2cadd342-0abd-444d-b8fa-ac26c6c8152e.png)
+
+## Accessing data via Event Service  
+1. Open the New Event sheet and add the Live Data event 
+![image](https://user-images.githubusercontent.com/101785012/162964615-2afe447d-a219-4719-83ad-084d2777ff04.png)
+
+![image](https://user-images.githubusercontent.com/101785012/162965304-17ff4591-8c5f-4cf7-9843-a52229cda6eb.png)
+
+2. Add functions in EventSheetDefinitions 
+![image](https://user-images.githubusercontent.com/101785012/162976443-d15eed78-9edc-4610-9a7f-884972d8bd48.png)
+
+3. Use Live Data event to call a function written in the Event service 
+
+![image](https://user-images.githubusercontent.com/101785012/162976161-c7b26d0a-9674-4c59-bf7f-d1f835698343.png)
+
+
+### Read data from the Live data Event
+
+1. Add read data to the Live Data Event 
+2. Use the below code snippet 
+
+```
+function processDataChange(GroupDataEvent, esLiveData1) {
+
+      items = GroupDataEvent.getItems()
+      foreach liveDataItem(items) {
+          liveDataItems = liveDataItem.getParent()
+          liveDataGroup = liveDataItems.getParent()
+          groupName = liveDataGroup.getName()
+          println(liveDataGroup)
+          data = GroupDataEvent.getData(GroupDataEvent.getItems()[0].getValue() println(data)
+
+          }
+
+      }
+```
+
+### Write data to the Live data Event
+
+1. Add write data to the Live Data Event 
+2. Use the below code snippet 
+
+```
+function writeValueToLiveData(varLiveDataControl, varGroup, arrayTags, arrayValue) {
+          catch (Exception, function(e) {
+              println(e)
+          })
+
+          servers = varLiveDataControl.getServers()
+          lvdGroup = servers[0].getGroup(varGroup)
+          lvdItems = lvdGroup.getItems()
+          lvItems = lvdItems.getItems()
+
+          itemsToWrite = createArray(arrayTags.length)
+          for (i = 0; i < arrayTags.length; i++) {
+              foreach lvItem(lvItems) {
+                  if (lvItem.getName().equals(arrayTags[i])) {
+                      itemsToWrite[i] = lvItem
+                      break
+                  }
+              }
+          }
+
+          lvdGroup.asyncWrite(itemsToWrite, arrayValue)
+      }
+```
+
+### Monitor changes in Live Data/ Read data and write them in Live Data 
+1. Add two read groups, one for Monitor and another for reading 
+![image](https://user-images.githubusercontent.com/101785012/162976822-cebc5dd4-c407-4519-aa50-3ca1c59213c7.png)
+2. Use the below functions in Eventsheetdefnitions 
+```
+function readTagValuesFromGroup(GroupDataEvent, esLiveData1) {
+    items = GroupDataEvent.getItems()
+    data = null
+    foreach liveDataItem(items) {
+        liveDataItems = liveDataItem.getParent()
+        liveDataGroup = liveDataItems.getParent()
+        groupName = liveDataGroup.getName()
+        if (groupName.equals("Read")) {
+            data = GroupDataEvent.getData(GroupDataEvent.getItems()[0]).getValue()
+            if (data != null) {
+                itemData = readLiveDataValue(esLiveData1, "ReadTemp")
+                println(itemData[0].getValue().toString())
+                if (itemData[0].getValue().toString() != null) {
+                    arrayTags = createArray(1)
+                    arrayValue = createArray(1)
+                    arrayTags[0] = "Channel2.Device1.Global.Test_3.DATA"
+                    arrayValue[0] = itemData[0].getValue().toString()
+                    writeValueToLiveData(esLiveData1, "Write", arrayTags, arrayValue)
+                }
+            }
+        }
+    }
+
+}
+
+function readLiveDataValue(varLiveDataControl, varGroup) {
+    catch (Exception, function(e) {
+        println(e)
+    })
+    servers = varLiveDataControl.getServers()
+    group = servers[0].getGroup(varGroup)
+    items = group.getItems()
+    itemArray = items.getItems()
+    itemsToRead = createArray(itemArray.length)
+    for (i = 0; i < itemArray.length; i++) {
+        foreach item(itemArray) {
+            tag = item.toString()
+            if (tag.contains("RandomValueMax")) {
+                itemsToRead[i] = item
+                i++
+            }
+        }
+        break
+    }
+    LiveDataSource = class com.rockwell.livedata.LiveDataSource
+    itemData = group.syncRead(LiveDataSource::OPCDevice, itemsToRead)
+    return itemData
+}
+
+function writeValueToLiveData(varLiveDataControl, varGroup, arrayTags, arrayValue) {
+    catch (Exception, function(e) {
+        println(e)
+    })
+
+    servers = varLiveDataControl.getServers()
+    lvdGroup = servers[0].getGroup(varGroup)
+    lvdItems = lvdGroup.getItems()
+    lvItems = lvdItems.getItems()
+
+    itemsToWrite = createArray(arrayTags.length)
+    for (i = 0; i < arrayTags.length; i++) {
+        foreach lvItem(lvItems) {
+            if (lvItem.getName().equals(arrayTags[i])) {
+                itemsToWrite[i] = lvItem
+                break
+            }
+        }
+    }
+    lvdGroup.asyncWrite(itemsToWrite, arrayValue)
+}
+```
+3. Call the function from Live Data -> data change event _"readTagValuesFromGroup(GroupDataEvent, esLiveData1)"_
+
+
+
+
