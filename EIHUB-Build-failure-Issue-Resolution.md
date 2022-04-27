@@ -24,5 +24,14 @@
 ![image](https://user-images.githubusercontent.com/101785012/165545104-ed99969f-9929-4373-ade0-3fe345a28828.png)
 
 
+### Issue 2: Maven Build was unsuccessful after downloading 
+***
+* #Issue 1 resolved 
+* JDK dependency error prompted 
 
+🔢 **Impact:** Build was unsuccessful
+
+💯 **Diagnosis:** Make sure JDK was selected as Java preferences (Windows - Preferences - Java - Installed JREs) 
+
+![image](https://user-images.githubusercontent.com/101785012/165548715-8a0f8a86-8d86-43e1-9ebf-e64b9bd4c383.png)
 
